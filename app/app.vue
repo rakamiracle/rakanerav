@@ -99,16 +99,16 @@ onBeforeUnmount(() => {
           <span class="project-count mono">0 proyek</span>
         </div>
         <div class="workbench">
-          <article class="editor" aria-labelledby="readme-title">
+          <article class="editor" aria-label="Profil singkat Raka">
             <div class="tabbar">
               <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="tab mono">README.md</span>
             </div>
-            <div class="readme">
-              <h3 id="readme-title"><span aria-hidden="true">#</span> Di balik satu klik</h3>
-              <p>Saya Raka, fullstack engineer di balik <strong>rakanerav</strong>. Saya menghubungkan tombol “Simpan” di layar dengan kode di server supaya datanya bisa kamu buka lagi besok.</p>
-              <p class="coffee-note">Kalau soal kopi, saya pilih Fore Coffee.</p>
-            </div>
+            <ul class="readme">
+              <li>Raka Sabri (@rakanerav)</li>
+              <li>Fullstack Engineer</li>
+              <li>Kopi favorit · Fore Coffee</li>
+            </ul>
           </article>
           <div class="preview">
             <div class="empty">
