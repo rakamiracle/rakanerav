@@ -104,11 +104,11 @@ onBeforeUnmount(() => {
               <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="tab mono"><span class="braces">{ }</span> portofolio.json</span>
             </div>
-            <pre class="source"><code><span class="line">{</span>
-<span class="line">  <span class="key">"nama"</span>: <span class="string">"Raka Sabri"</span>,</span>
-<span class="line">  <span class="key">"domain"</span>: <span class="string">"rakanerav.eu.cc"</span>,</span>
-<span class="line">  <span class="key">"proyek"</span>: []</span>
-<span class="line">}</span></code></pre>
+            <pre class="source"><code><span class="line">[</span>
+<span class="line">  <span class="string">"rakanerav"</span>,</span>
+<span class="line">  <span class="string">"Fullstack Engineer"</span>,</span>
+<span class="line">  <span class="string">"fore coffe fav"</span></span>
+<span class="line">]</span></code></pre>
           </div>
           <div class="preview">
             <div class="empty">
