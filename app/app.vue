@@ -99,17 +99,17 @@ onBeforeUnmount(() => {
           <span class="project-count mono">0 proyek</span>
         </div>
         <div class="workbench">
-          <div class="editor" aria-label="Profil dalam format JSON">
+          <article class="editor" aria-labelledby="readme-title">
             <div class="tabbar">
               <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="tab mono"><span class="braces">{ }</span> portofolio.json</span>
+              <span class="tab mono">README.md</span>
             </div>
-            <pre class="source"><code><span class="line">[</span>
-<span class="line">  <span class="string">"rakanerav"</span>,</span>
-<span class="line">  <span class="string">"Fullstack Engineer"</span>,</span>
-<span class="line">  <span class="string">"fore coffe fav"</span></span>
-<span class="line">]</span></code></pre>
-          </div>
+            <div class="readme">
+              <h3 id="readme-title"><span aria-hidden="true">#</span> Di balik satu klik</h3>
+              <p>Saya Raka, fullstack engineer di balik <strong>rakanerav</strong>. Saya menghubungkan tombol “Simpan” di layar dengan kode di server supaya datanya bisa kamu buka lagi besok.</p>
+              <p class="coffee-note">Kalau soal kopi, saya pilih Fore Coffee.</p>
+            </div>
+          </article>
           <div class="preview">
             <div class="empty">
               <span class="folder-art" aria-hidden="true"><i class="folder-art__back"></i><i class="folder-art__side"></i><i class="folder-art__front"></i></span>
