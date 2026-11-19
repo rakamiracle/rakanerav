@@ -1,5 +1,5 @@
-@font-face{font-family:Geist;src:url("./fonts/geist-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("./fonts/geist-mono-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url("/fonts/geist-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 :root {
   color-scheme: dark;
   --bg: #060910;
@@ -74,8 +74,12 @@ h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6v
 footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 1.5rem var(--inset); font-size: .85rem; color: #959faf; }
 footer .mono { font-size: .8rem; }
 .about-panel { display: none; position: fixed; z-index: 5; inset: 0; padding: 1rem; place-items: center; background: #03050acb; }
-.about-panel:target, .about-panel.open { display: grid; }
-body:has(.about-panel.open), body:has(.about-panel:target) { overflow: hidden; }
+.about-panel.open { display: grid; }
+body:has(.about-panel.open) { overflow: hidden; }
+@media (scripting: none) {
+  .about-panel:target { display: grid; }
+  body:has(.about-panel:target) { overflow: hidden; }
+}
 .about-box { width: min(100%, 28rem); background: #0d121b; border: 1px solid #344050; border-radius: 1rem; padding: clamp(1.4rem, 5vw, 2.4rem); position: relative; }
 .close { position: absolute; top: .8rem; right: .8rem; border-radius: 50%; padding: .6rem; display: grid; color: #b9c3ce; }
 .close:hover { background: #242c39; }
