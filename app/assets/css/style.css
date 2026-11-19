@@ -35,11 +35,24 @@ nav a[aria-current], nav a:hover { color: #fff; }
 .frame::before, .frame::after { content: ""; position: absolute; top: 0; bottom: 0; width: min(var(--gutter), max(0px, (100vw - 100% - 2px) / 2)); pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 6px, #1d222b 6px 7px, transparent 7px 8px); }
 .frame::before { right: 100%; }
 .frame::after { left: 100%; }
-.hero { padding: clamp(3rem, 6.3vw, 7rem) 0 clamp(3rem, 5.1vw, 6rem); }
+.hero {
+  padding: clamp(3rem, 6.3vw, 7rem) 0 clamp(3rem, 5.1vw, 6rem);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, rgb(6 9 16 / 90%) 0%, rgb(6 9 16 / 58%) 39%, transparent 72%),
+    url("/images/pixel-night.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right bottom;
+}
 .hero-path { display: flex; align-items: center; gap: .65rem; padding: 0 var(--inset) .9rem; color: #8894a5; font-size: .875rem; }
 .hero-path svg, .file-label { color: #a4b0c0; }
 .slash { margin: 0 .08em; color: #667182; }
-.title-rail { border-block: 1px solid var(--line); position: relative; }
+.title-rail {
+  border-block: 1px solid var(--line);
+  border-image: linear-gradient(90deg, var(--line) 0%, transparent 72%) 1;
+  position: relative;
+}
 .title-rail::before, .title-rail::after { content: "+"; position: absolute; top: 0; left: 0; transform: translate(-50%, -54%); color: #687384; font: 15px/1 var(--mono); }
 .title-rail::after { left: auto; right: 0; transform: translate(50%, -54%); }
 h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6vw, 8.3rem); line-height: .995; letter-spacing: -.073em; font-weight: 450; }
@@ -87,6 +100,13 @@ body:has(.about-panel.open) { overflow: hidden; }
 .about-box h2 { font-size: clamp(2.5rem, 6vw, 3.4rem); font-weight: 480; letter-spacing: -.07em; margin: .6rem 0; }
 .about-box p { font-size: 1.05rem; line-height: 1.6; color: #b0b9c6; margin: .7rem 0 1.6rem; }
 @media (max-width: 700px) {
+  .hero {
+    padding-bottom: clamp(11.5rem, 37vw, 16rem);
+    background-image:
+      linear-gradient(to bottom, var(--bg) 26%, rgb(6 9 16 / 92%) 45%, transparent 72%),
+      url("/images/pixel-night.webp");
+    background-size: 100% 100%, max(100%, 32rem) auto;
+  }
   .workbench { grid-template-columns: 1fr; }
   .preview { border-left: 0; border-top: 1px solid var(--line); min-height: 13rem; }
   .header-inner { min-height: 3.75rem; }
