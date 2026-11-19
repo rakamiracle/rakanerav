@@ -10,11 +10,11 @@ export default defineNuxtConfig({
   css: ['~/assets/css/style.css', '~/assets/css/folder.css'],
   app: {
     head: {
-      title: 'rakanerav — Portofolio Raka Sabri',
+      title: 'rakanerav — Portofolio Rakaaa',
       htmlAttrs: { lang: 'id' },
       meta: [
         { name: 'theme-color', content: '#060910' },
-        { name: 'description', content: 'Portofolio pribadi Raka Sabri. Ruang untuk proyek dan eksperimen.' },
+        { name: 'description', content: 'Portofolio pribadi Rakaaa. Ruang untuk proyek dan eksperimen.' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/mark.svg' },

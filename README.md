@@ -1,6 +1,6 @@
 # Portofolio rakanerav
 
-Portofolio pribadi Raka Sabri untuk `rakanerav.eu.cc`, dibangun dengan Nuxt dan Vue.
+Portofolio pribadi Rakaaa untuk `rakanerav.eu.cc`, dibangun dengan Nuxt dan Vue.
 
 ## Menjalankan di Mac
 

@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
           <span>~<span class="slash">/</span>portofolio<span class="slash">/</span><span class="file-label">app.vue</span></span>
         </div>
         <div class="title-rail">
-          <h1 id="intro">Halo, saya Raka.<br>Ini portofolio saya<span class="cyan">.</span></h1>
+          <h1 id="intro">Halo, saya Rakaaa.<br>Ini portofolio saya<span class="cyan">.</span></h1>
         </div>
         <p class="intro-copy">Di sini saya akan membagikan <span>proyek</span> dan <span>eksperimen</span><br class="wide-only"> yang sedang saya kerjakan.</p>
         <div class="hero-actions">
@@ -99,13 +99,13 @@ onBeforeUnmount(() => {
           <span class="project-count mono">0 proyek</span>
         </div>
         <div class="workbench">
-          <article class="editor" aria-label="Profil singkat Raka">
+          <article class="editor" aria-label="Profil singkat Rakaaa">
             <div class="tabbar">
               <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="tab mono">README.md</span>
             </div>
             <ul class="readme">
-              <li>Raka Sabri (@rakanerav)</li>
+              <li>Rakaaa</li>
               <li>Fullstack Engineer</li>
               <li>Kopi favorit · Fore Coffee</li>
             </ul>
@@ -120,7 +120,7 @@ onBeforeUnmount(() => {
         </div>
       </section>
       <footer>
-        <span>© 2026 Raka Sabri</span>
+        <span>© 2026 Rakaaa</span>
         <span class="mono">rakanerav.eu.cc</span>
       </footer>
     </main>
@@ -141,8 +141,8 @@ onBeforeUnmount(() => {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
         </a>
         <div class="about-path mono">~/tentang</div>
-        <h2 id="about-title">Raka Sabri<span class="cyan">.</span></h2>
-        <p>Saya Raka. Ini ruang pribadi saya untuk menyimpan proyek dan eksperimen yang saya kerjakan.</p>
+        <h2 id="about-title">Rakaaa<span class="cyan">.</span></h2>
+        <p>Saya Rakaaa. Ini ruang pribadi saya untuk menyimpan proyek dan eksperimen yang saya kerjakan.</p>
         <span class="about-domain mono">rakanerav.eu.cc</span>
       </div>
     </section>
