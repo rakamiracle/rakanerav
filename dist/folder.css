@@ -1,0 +1,70 @@
+.folder-art {
+  position: relative;
+  display: inline-block;
+  width: 132px;
+  height: 86px;
+  flex: none;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.folder-art > i,
+.folder-art > i::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.folder-art > i::before {
+  content: "";
+}
+
+.folder-art__back {
+  background: linear-gradient(150deg, #88e7fa, #458097 82%);
+  clip-path: polygon(12px 19px, 40px 13px, 47px 18px, 102px 7px,
+    105px 9px, 105px 49px, 12px 68px);
+}
+
+.folder-art__back::before {
+  background: linear-gradient(155deg, #102632 15%, #091620 68%);
+  clip-path: polygon(13px 20px, 40px 14px, 47px 19.2px, 102px 8.1px,
+    104px 9.5px, 104px 48px, 13px 66.6px);
+}
+
+.folder-art__side {
+  background: #569ab0;
+  clip-path: polygon(12px 35px, 21px 42px, 24px 39px, 31px 42px,
+    26px 76px, 12px 68px);
+}
+
+.folder-art__side::before {
+  background: linear-gradient(85deg, #102c36, #08202b);
+  clip-path: polygon(13px 37px, 21px 43.4px, 24.3px 40.3px, 30px 42.7px,
+    25.3px 74.4px, 13px 67.3px);
+}
+
+.folder-art__front {
+  background: linear-gradient(130deg, #8aeaff 28%, #3fa0bc);
+  clip-path: polygon(30px 40px, 121px 21px, 124px 23px, 117.5px 55px,
+    115.5px 57px, 27px 76px, 24.5px 74px);
+}
+
+.folder-art__front::before {
+  background:
+    repeating-linear-gradient(78deg, transparent 0 10px, #65daff0a 10px 11px),
+    repeating-linear-gradient(-12deg, transparent 0 10px, #65daff0a 10px 11px),
+    linear-gradient(155deg, #143443, #0a1b26 72%);
+  clip-path: polygon(31px 41px, 120.8px 22.1px, 122.8px 23.5px, 116.4px 54.5px,
+    114.9px 56px, 27.2px 74.9px, 25.7px 73.6px);
+}
+
+.folder-art__front::after {
+  content: "";
+  position: absolute;
+  top: 43px;
+  left: 37px;
+  width: 15px;
+  height: 3px;
+  border-top: 1px solid #54a3ba;
+  transform: rotate(-12deg);
+}
