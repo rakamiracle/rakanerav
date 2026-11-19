@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
     <header class="topbar" :inert="aboutOpen">
       <div class="header-inner">
         <a class="brand" href="#beranda" aria-label="rakanerav, beranda">
-          <img src="/mark.svg" alt="" width="30" height="30">rakanerav
+          <img src="/images/rakaaa.jpg" alt="" width="32" height="32">rakanerav
         </a>
         <nav aria-label="Navigasi utama">
           <a href="#beranda" :aria-current="activeSection === 'beranda' ? 'location' : undefined">Beranda</a>
