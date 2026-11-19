@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
             </div>
             <ul class="readme" role="list">
               <li class="profile-name">
-                <img class="avatar" src="/images/rakaaa.jpg" alt="" width="48" height="48">
+                <img class="avatar" src="/images/rakaaa.jpg" alt="" width="36" height="36">
                 Rakaaa
               </li>
               <li>
