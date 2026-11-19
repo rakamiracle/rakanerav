@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
         </div>
         <p class="intro-copy">Di sini saya akan membagikan <span>proyek</span> dan <span>eksperimen</span><br class="wide-only"> yang sedang saya kerjakan.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#proyek">Lihat proyek</a>
+          <a class="button primary" href="#proyek">soon</a>
           <a class="button secondary" href="#tentang" data-about @click.prevent="openAbout">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 5 5-5 5m8 0h7"/></svg>
             Tentang saya
