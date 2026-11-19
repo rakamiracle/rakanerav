@@ -36,18 +36,21 @@ nav a[aria-current], nav a:hover { color: #fff; }
 .frame::before { right: 100%; }
 .frame::after { left: 100%; }
 .hero {
+  --sky: #e6edf0;
+  --muted: #41535a;
+  --cyan: #864526;
+  --line: rgb(60 79 87 / 22%);
+  --wash: linear-gradient(90deg, var(--sky) 0%, rgb(230 237 240 / 96%) 34%, rgb(230 237 240 / 78%) 56%, transparent 73%);
+  color: #233337;
   padding: clamp(3rem, 6.3vw, 7rem) 0 clamp(3rem, 5.1vw, 6rem);
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(90deg, rgb(6 9 16 / 90%) 0%, rgb(6 9 16 / 58%) 39%, transparent 72%),
-    url("/images/pixel-night.webp");
+  background-color: var(--sky);
+  background-image: var(--wash), url("/images/gravel-morning.webp");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: right bottom;
 }
-.hero-path { display: flex; align-items: center; gap: .65rem; padding: 0 var(--inset) .9rem; color: #8894a5; font-size: .875rem; }
-.hero-path svg, .file-label { color: #a4b0c0; }
-.slash { margin: 0 .08em; color: #667182; }
+.hero-path { display: flex; align-items: center; gap: .65rem; padding: 0 var(--inset) .9rem; color: #455d66; font-size: .875rem; }
+.slash { margin: 0 .08em; }
 .title-rail {
   border-block: 1px solid var(--line);
   border-image: linear-gradient(90deg, var(--line) 0%, transparent 72%) 1;
@@ -60,11 +63,10 @@ h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6v
 .intro-copy span { font: .94em var(--mono); letter-spacing: -.04em; color: var(--cyan); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; padding: 0 var(--inset); margin-top: 1.65rem; }
 .button { min-height: 2.75rem; padding: .65rem 1.25rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font-size: .9375rem; line-height: 1.35; font-weight: 520; transition: background .15s, border-color .15s; }
-.primary { background: #354254; color: #fff; border: 1px solid #465366; }
-.primary:hover { background: #455469; }
-.secondary { border: 1px solid #303744; background: #10141d; color: #c9d1db; }
-.secondary svg { color: #93a2b6; }
-.secondary:hover { background: #1a212c; border-color: #536275; }
+.primary { background: #304a52; color: #fff; border: 1px solid #304a52; }
+.primary:hover { background: #223940; }
+.secondary { border: 1px solid #87989d; background: #f0f3f1; color: #2e454d; }
+.secondary:hover { background: #e2e9e9; border-color: #61767c; }
 .projects { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .section-heading { min-height: 4.1rem; display: flex; align-items: center; justify-content: space-between; padding: .85rem var(--inset); gap: .5rem; }
 .section-heading h2 { margin: 0; font-size: clamp(1.22rem, 1.75vw, 1.65rem); font-weight: 530; letter-spacing: -.047em; }
@@ -101,10 +103,8 @@ body:has(.about-panel.open) { overflow: hidden; }
 .about-box p { font-size: 1.05rem; line-height: 1.6; color: #b0b9c6; margin: .7rem 0 1.6rem; }
 @media (max-width: 700px) {
   .hero {
+    --wash: linear-gradient(to top, transparent max(8.25rem, 23vw), var(--sky) max(13rem, 37vw));
     padding-bottom: clamp(11.5rem, 37vw, 16rem);
-    background-image:
-      linear-gradient(to bottom, var(--bg) 26%, rgb(6 9 16 / 92%) 45%, transparent 72%),
-      url("/images/pixel-night.webp");
     background-size: 100% 100%, max(100%, 32rem) auto;
   }
   .workbench { grid-template-columns: 1fr; }
