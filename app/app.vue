@@ -107,7 +107,12 @@ onBeforeUnmount(() => {
             <ul class="readme">
               <li>Rakaaa</li>
               <li>Fullstack Engineer</li>
-              <li>Kopi favorit · Fore Coffee</li>
+              <li class="coffee">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h1.5a3 3 0 0 1 0 6h-1.9M3 22h16M7 3v3m4-4v4m4-3v3"/>
+                </svg>
+                Fore Coffee
+              </li>
             </ul>
           </article>
           <div class="preview">
