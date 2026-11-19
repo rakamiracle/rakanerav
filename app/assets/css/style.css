@@ -87,9 +87,9 @@ h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6v
 .readme { margin: 0; padding: 1.4rem var(--inset) 1.6rem calc(var(--inset) + 1.2rem); color: #cbd3df; line-height: 1.6; }
 .readme li + li { margin-top: .4rem; }
 .readme li::marker { color: #70c6d7; }
-.readme .coffee { position: relative; }
-.readme .coffee::marker { content: ""; }
-.coffee svg { position: absolute; inset-inline-end: calc(100% + .2rem); top: 50%; transform: translateY(-50%); color: #70c6d7; }
+.readme .with-icon { position: relative; }
+.readme .with-icon::marker { content: ""; }
+.readme .with-icon svg { position: absolute; inset-inline-end: calc(100% + .2rem); top: .5lh; transform: translateY(-50%); color: #70c6d7; }
 .preview { display: grid; place-items: center; padding: 1.1rem; border-left: 1px solid var(--line); background-color: #080d15; background-image: radial-gradient(#29303c .85px, transparent 1px); background-size: 13px 13px; }
 .empty { text-align: center; }
 .empty p { margin: .45rem 0 .27rem; font-size: 1.06rem; font-weight: 530; letter-spacing: -.035em; }

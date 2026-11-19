@@ -106,8 +106,14 @@ onBeforeUnmount(() => {
             </div>
             <ul class="readme">
               <li>Rakaaa</li>
-              <li>Fullstack Engineer at globerse Jakarta City</li>
-              <li class="coffee">
+              <li class="with-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="7" width="18" height="14" rx="2"/>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a24 24 0 0 0 18 0M12 12v3"/>
+                </svg>
+                Fullstack Engineer at globerse Jakarta City
+              </li>
+              <li class="with-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h1.5a3 3 0 0 1 0 6h-1.9M3 22h16M7 3v3m4-4v4m4-3v3"/>
                 </svg>
