@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
     <header class="topbar" :inert="aboutOpen">
       <div class="header-inner">
         <a class="brand" href="#beranda" aria-label="rakanerav, beranda">
-          <img src="/images/rakaaa.jpg" alt="" width="32" height="32">rakanerav
+          <img class="avatar" src="/images/rakaaa.jpg" alt="" width="32" height="32">rakanerav
         </a>
         <nav aria-label="Navigasi utama">
           <a href="#beranda" :aria-current="activeSection === 'beranda' ? 'location' : undefined">Beranda</a>
@@ -105,7 +105,10 @@ onBeforeUnmount(() => {
               <span class="tab mono">README.md</span>
             </div>
             <ul class="readme">
-              <li>Rakaaa</li>
+              <li class="profile-name">
+                <img class="avatar" src="/images/rakaaa.jpg" alt="" width="48" height="48">
+                Rakaaa
+              </li>
               <li class="with-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="7" width="18" height="14" rx="2"/>

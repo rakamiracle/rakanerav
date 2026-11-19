@@ -34,7 +34,7 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
 }
 .header-inner { max-width: 112rem; min-height: var(--header-height); margin: auto; padding: 0 var(--gutter); display: flex; justify-content: space-between; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.4rem; font-weight: 625; letter-spacing: -.065em; }
-.brand img { display: block; flex: none; border-radius: 50%; object-fit: cover; }
+.avatar { display: block; flex: none; border-radius: 50%; object-fit: cover; }
 nav { display: flex; align-items: center; gap: clamp(.85rem, 2.4vw, 2.2rem); }
 nav a { font-size: .9375rem; color: #a6adba; padding-block: 1rem; }
 nav a[aria-current], nav a:hover { color: #fff; }
@@ -86,7 +86,7 @@ h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6v
 .tab { display: flex; align-items: center; gap: .65rem; padding: 0 .8rem; border-inline: 1px solid var(--line); box-shadow: inset 0 2px #4f99a9; font-size: .82rem; color: #b6c1cf; background: #0e121b; }
 .readme { margin: 0; padding: 1.4rem var(--inset) 1.6rem calc(var(--inset) + 1.2rem); color: #cbd3df; line-height: 1.6; }
 .readme li + li { margin-top: .4rem; }
-.readme li::marker { color: #70c6d7; }
+.readme .profile-name { display: flex; align-items: center; gap: .7rem; margin-inline-start: -1.2rem; }
 .readme .with-icon { position: relative; }
 .readme .with-icon::marker { content: ""; }
 .readme .with-icon svg { position: absolute; inset-inline-end: calc(100% + .2rem); top: .5lh; transform: translateY(-50%); color: #70c6d7; }
