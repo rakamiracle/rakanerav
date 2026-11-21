@@ -11,7 +11,7 @@
   --header-height: 4.25rem;
   --gutter: clamp(1rem, 3.1vw, 3.5rem);
   --inset: clamp(1.1rem, 2.55vw, 3rem);
-  --moon-size: clamp(2.5rem, 5vw, 3rem);
+  --moon-size: clamp(4rem, 6vw, 4.75rem);
   --moon-right: max(1rem, env(safe-area-inset-right));
   font-family: Geist, Inter, Arial, sans-serif;
   background: var(--bg);
@@ -124,9 +124,21 @@ footer .mono { font-size: .8rem; }
   z-index: 1;
   width: var(--moon-size);
   height: var(--moon-size);
-  border: 1px solid #4b566a;
-  box-shadow: 0 2px 8px #04071040;
   pointer-events: none;
+}
+.moon-bubble .avatar {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #637184;
+  box-shadow: 0 3px 12px #04071060;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moon-bubble .avatar { animation: avatar-float 4.8s ease-in-out infinite; }
+  .moon-bubble:is(:hover, :focus-visible, [aria-expanded="true"]) .avatar { animation-play-state: paused; }
+}
+@keyframes avatar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 .about-panel { display: none; position: fixed; z-index: 5; inset: 0; padding: 1rem; place-items: center; background: #03050acb; }
 .about-panel.open { display: grid; }
