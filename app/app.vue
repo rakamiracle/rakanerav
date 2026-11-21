@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 const activeSection = ref<'beranda' | 'proyek'>('beranda')
 const aboutOpen = ref(false)
+const header = useTemplateRef<HTMLElement>('header')
 const projects = useTemplateRef<HTMLElement>('projects')
 const aboutLink = useTemplateRef<HTMLAnchorElement>('aboutLink')
 const closeLink = useTemplateRef<HTMLAnchorElement>('closeLink')
@@ -28,10 +29,10 @@ async function closeAbout() {
 }
 
 function updateNavigation() {
-  if (!projects.value) return
+  if (!projects.value || !header.value) return
   const atBottom = window.scrollY > 0 &&
     window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-  activeSection.value = projects.value.getBoundingClientRect().top <= 80 || atBottom
+  activeSection.value = projects.value.getBoundingClientRect().top <= header.value.offsetHeight + 2 || atBottom
     ? 'proyek'
     : 'beranda'
 }
@@ -64,11 +65,14 @@ onBeforeUnmount(() => {
 <template>
   <div id="beranda">
     <a class="skip" :inert="aboutOpen" href="#utama">Lewati navigasi</a>
-    <header class="topbar" :inert="aboutOpen">
+    <header ref="header" class="topbar" :inert="aboutOpen">
       <div class="header-inner">
-        <a class="brand" href="#beranda" aria-label="rakanerav, beranda">
-          <img class="avatar" src="/images/rakaaa.jpg" alt="" width="32" height="32">rakanerav
-        </a>
+        <div class="brand-group">
+          <a class="brand" href="#beranda" aria-label="rakanerav, beranda">
+            <img class="avatar" src="/images/rakaaa.jpg" alt="" width="32" height="32">rakanerav
+          </a>
+          <HeaderSocials />
+        </div>
         <nav aria-label="Navigasi utama">
           <a href="#beranda" :aria-current="activeSection === 'beranda' ? 'location' : undefined">Beranda</a>
           <a href="#proyek" :aria-current="activeSection === 'proyek' ? 'location' : undefined">Proyek</a>
