@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
         <span class="mono">rakanerav.eu.cc</span>
       </footer>
     </main>
-    <span class="moon-bubble" aria-hidden="true"></span>
+    <img class="moon-bubble avatar" src="/images/bubble-avatar.webp" alt="" width="48" height="48">
 
     <section
       id="tentang"
