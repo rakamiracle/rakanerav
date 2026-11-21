@@ -146,7 +146,7 @@ onBeforeUnmount(() => {
     </main>
     <button type="button" class="moon-bubble" popovertarget="portfolio-chat" aria-haspopup="dialog"
       aria-controls="portfolio-chat" aria-label="Chat dengan asisten Rakaaa" :inert="aboutOpen">
-      <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="" width="76" height="76">
+      <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="" width="88" height="88">
     </button>
     <section id="portfolio-chat" ref="chatPanel" class="chat-popup" popover="auto" role="dialog" aria-labelledby="chat-title">
       <div class="chat-heading">

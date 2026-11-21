@@ -11,7 +11,7 @@
   --header-height: 4.25rem;
   --gutter: clamp(1rem, 3.1vw, 3.5rem);
   --inset: clamp(1.1rem, 2.55vw, 3rem);
-  --moon-size: clamp(4rem, 6vw, 4.75rem);
+  --moon-size: clamp(4.5rem, 7vw, 5.5rem);
   --moon-right: max(1rem, env(safe-area-inset-right));
   --moon-bottom: max(1rem, env(safe-area-inset-bottom));
   font-family: Geist, Inter, Arial, sans-serif;
