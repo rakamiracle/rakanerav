@@ -142,12 +142,14 @@ footer .mono { font-size: .8rem; }
   box-shadow: 0 3px 12px #04071060;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .moon-bubble .avatar { animation: avatar-float 4.8s ease-in-out infinite; }
+  .moon-bubble .avatar { animation: avatar-float 3.2s ease-in-out infinite; }
   .moon-bubble:is(:hover, :focus-visible, :has(+ .chat-popup:popover-open)) .avatar { animation-play-state: paused; }
 }
 @keyframes avatar-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  25% { transform: translate(3px, -7px) rotate(1deg); }
+  50% { transform: translate(0, -12px) rotate(3deg) scale(1.025); }
+  75% { transform: translate(-3px, -6px) rotate(-1deg); }
 }
 .chat-popup {
   --panel-bottom: calc(var(--moon-bottom) + var(--moon-size) + .625rem);
