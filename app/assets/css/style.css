@@ -214,6 +214,11 @@ body:has(.about-panel.open) { overflow: hidden; }
   .header-inner nav { gap: 1.2rem; }
   .header-inner nav a { padding-block: .4rem; }
 }
+@media (max-width: 23rem) {
+  .brand-group { gap: .375rem; }
+  .social-icons { gap: 0; padding-left: .25rem; }
+  .social-icons li > * { width: 1.5rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }

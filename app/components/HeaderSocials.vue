@@ -5,6 +5,7 @@ const profiles = [
   { icon: 'company', label: 'Globerse' },
   { icon: 'instagram', label: 'Instagram' },
   { icon: 'github', label: 'GitHub', url: 'https://github.com/rakasabri' },
+  { icon: 'apple', label: 'Apple' },
 ]
 </script>
 
