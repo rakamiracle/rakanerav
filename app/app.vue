@@ -6,9 +6,11 @@ const aboutOpen = ref(false)
 const projects = useTemplateRef<HTMLElement>('projects')
 const aboutLink = useTemplateRef<HTMLAnchorElement>('aboutLink')
 const closeLink = useTemplateRef<HTMLAnchorElement>('closeLink')
+const chatPanel = useTemplateRef<HTMLElement>('chatPanel')
 let opener: HTMLElement | null = null
 
 async function openAbout(event?: MouseEvent) {
+  chatPanel.value?.hidePopover?.()
   opener = event?.currentTarget instanceof HTMLElement ? event.currentTarget : aboutLink.value
   aboutOpen.value = true
   await nextTick()
@@ -138,9 +140,29 @@ onBeforeUnmount(() => {
         <span class="mono">rakanerav.eu.cc</span>
       </footer>
     </main>
-    <span class="moon-bubble">
-      <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="Avatar chatbot Rakaaa" width="76" height="76">
-    </span>
+    <button type="button" class="moon-bubble" popovertarget="portfolio-chat" aria-haspopup="dialog"
+      aria-controls="portfolio-chat" aria-label="Chat dengan asisten Rakaaa" :inert="aboutOpen">
+      <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="" width="76" height="76">
+    </button>
+    <section id="portfolio-chat" ref="chatPanel" class="chat-popup" popover="auto" role="dialog" aria-labelledby="chat-title">
+      <div class="chat-heading">
+        <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="" width="36" height="36">
+        <h2 id="chat-title">Asisten Rakaaa</h2>
+        <button class="chat-close" type="button" popovertarget="portfolio-chat" popovertargetaction="hide"
+          aria-label="Tutup chat" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+      <div class="chat-body">
+        <p id="chat-status">Layanan AI belum terhubung. Kamu bisa menulis draf di sini.</p>
+      </div>
+      <div class="chat-composer">
+        <textarea aria-label="Draf pesan" aria-describedby="chat-status" placeholder="Tulis pesan…" rows="2"></textarea>
+        <button type="button" aria-label="Kirim pesan" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+        </button>
+      </div>
+    </section>
 
     <section
       id="tentang"
