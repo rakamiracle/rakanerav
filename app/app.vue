@@ -138,6 +138,7 @@ onBeforeUnmount(() => {
         <span class="mono">rakanerav.eu.cc</span>
       </footer>
     </main>
+    <span class="moon-bubble" aria-hidden="true"></span>
 
     <section
       id="tentang"
