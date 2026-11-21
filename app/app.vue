@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
       </footer>
     </main>
     <span class="moon-bubble">
-      <img class="avatar" src="/images/bubble-avatar.webp" alt="Avatar chatbot Rakaaa" width="76" height="76">
+      <img class="avatar" src="/images/bubble-avatar.webp?v=2" alt="Avatar chatbot Rakaaa" width="76" height="76">
     </span>
 
     <section
