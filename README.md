@@ -1,6 +1,6 @@
 # Portofolio rakanerav
 
-Portofolio pribadi Rakaaa untuk `rakanerav.eu.cc`, dibangun dengan Nuxt dan Vue.
+Portofolio pribadi Rakaaa untuk `rakanerav.my.id`, dibangun dengan Nuxt dan Vue.
 
 ## Menjalankan di Mac
 
@@ -16,6 +16,6 @@ Buka alamat lokal yang tercetak di Terminal. Untuk sesi berikutnya, jalankan `nv
 
 ## Mengedit dan menerbitkan
 
-Ubah teks dan isi portofolio di `app/app.vue`. Gaya halaman ada di `app/assets/css/`.
+Ubah isi halaman di `app/pages/`, dan navigasi serta bubble AI di `app/app.vue`. Gaya halaman ada di `app/assets/css/`.
 
 Jalankan `npm run build` untuk membuat situs statis di `.output/public/`. Direktori ini dapat diterbitkan ke hosting statis.
