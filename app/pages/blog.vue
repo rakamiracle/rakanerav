@@ -43,14 +43,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
           <h1 id="blog-title">Blog</h1>
         </div>
         <blockquote lang="en">The ulama said, “Knowledge is like prey, and writing is the rope that binds it.”</blockquote>
-        <form class="blog-search" role="search" aria-label="Pencarian blog" @submit.prevent="searchField?.blur()">
+        <form class="blog-search search-capsule" role="search" aria-label="Pencarian blog" @submit.prevent="searchField?.blur()">
           <label class="search-field">
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
               <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.3 4.3"/>
             </svg>
             <input ref="searchField" v-model="query" type="search" placeholder="Cari tulisan…" aria-label="Cari tulisan"
               aria-controls="blog-results" aria-keyshortcuts="Shift+S" @keydown.esc.prevent="clearSearch">
-            <kbd v-if="!query" class="search-shortcut" aria-hidden="true">⇧ S</kbd>
+            <kbd v-if="!query" class="search-shortcut search-keycap" aria-hidden="true">⇧ S</kbd>
           </label>
           <button v-if="query" type="button" class="clear-search" aria-label="Hapus pencarian" @click="clearSearch">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -124,22 +124,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
   align-items: center;
   width: min(100%, 24rem);
   margin-top: 1rem;
-  border: 1px solid #a4c8bf40;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #203031, #141f24 52%, #131c22);
-  box-shadow: inset 0 1px 0 #e2fff608, 0 2px 5px #02090d26;
 }
 .blog-search:focus-within { border-color: #87ac9f; outline: 1px solid #87ac9f; }
-.search-field {
-  display: flex; align-items: center; gap: .65rem; flex: 1; min-width: 0;
-  padding-inline: 1rem .75rem; cursor: text;
-}
-.search-icon { flex: none; color: #97b8af; }
 .blog-search input {
   flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none;
-  background: transparent; color: var(--text); caret-color: #b6dece; font: inherit; font-size: 1rem;
+  background: transparent; color: var(--text); font: inherit; font-size: 1rem;
 }
-.blog-search input::placeholder { color: #aabbb9; opacity: 1; }
 .blog-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
 .clear-search {
   display: grid; place-items: center; flex: none; width: 44px; height: 44px;
@@ -148,17 +138,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
 .clear-search:focus-visible { outline: 2px solid #a8d9c9; outline-offset: -4px; }
 .search-shortcut { display: none; }
 @media (min-width: 40rem) and (pointer: fine) {
-  .search-shortcut {
-    display: block; padding: .15rem .5rem; border-radius: .45rem;
-    background: #b9d5cd10; color: #adbfbb; font: .72rem/1.35 var(--mono); white-space: nowrap;
-  }
+  .search-shortcut { display: block; }
 }
 @media (hover: hover) {
-  .blog-search:hover:not(:focus-within) { border-color: #a4c8bf73; }
   .clear-search:hover { color: #e1f3ed; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .blog-search { transition: border-color .16s ease; }
 }
 .blog-results, .blog-footer { width: min(calc(100% - 2 * var(--blog-inset)), calc(65rem - 2 * var(--blog-inset))); margin-inline: auto; }
 .blog-results { padding-block: clamp(1.75rem, 4vw, 3rem); }

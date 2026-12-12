@@ -33,7 +33,7 @@ defineProps<{ kind: 'kiosana' | 'education' | 'chatbot-hadist' }>()
 }
 .monogram {
   position: absolute;
-  top: 38%;
+  top: var(--artwork-center-y, 38%);
   left: 50%;
   display: grid;
   place-items: center;
@@ -58,7 +58,7 @@ defineProps<{ kind: 'kiosana' | 'education' | 'chatbot-hadist' }>()
 }
 .book {
   position: absolute;
-  top: 36%;
+  top: var(--artwork-center-y, 36%);
   left: 50%;
   width: min(54cqw, 72cqh);
   aspect-ratio: 1.9;
@@ -97,7 +97,7 @@ defineProps<{ kind: 'kiosana' | 'education' | 'chatbot-hadist' }>()
 }
 .conversation {
   position: absolute;
-  top: 34%;
+  top: var(--artwork-center-y, 34%);
   left: 53%;
   width: min(50cqw, 80cqh);
   aspect-ratio: 2;

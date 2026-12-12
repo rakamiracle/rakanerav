@@ -7,6 +7,14 @@ const highlights = [
   { title: 'Keahlian', text: 'Saya merancang antarmuka di Figma dan membangun aplikasi web dengan Vue.js dan Laravel.' },
 ]
 
+const languages = [
+  { name: 'Russian', flag: 'ru' },
+  { name: 'English', flag: 'gb' },
+  { name: 'Arabic', flag: 'sa' },
+  { name: 'Swahili', flag: 'tz' },
+  { name: 'Indonesian', flag: 'id' },
+]
+
 const current = ref(0)
 const paused = ref(true)
 const root = useTemplateRef<HTMLElement>('root')
@@ -71,16 +79,34 @@ onMounted(() => {
       </button>
     </div>
     <a class="project-link" href="/cv-raka-sabri.pdf" download="CV Raka Sabri.pdf">Unduh CV (PDF)</a>
+    <p class="language-note" :class="{ 'has-sheen': active && visible }" lang="en">I’m learning Russian, Arabic, and Swahili while localizing Globerse.</p>
+    <ul class="language-list" role="list" lang="en" aria-label="Languages supported by Globerse">
+      <li v-for="language in languages" :key="language.name">
+        <img :src="`/images/flags/${language.flag}.png`" alt="" width="36" height="24">
+        <span>{{ language.name }}</span>
+      </li>
+    </ul>
   </section>
 </template>
 
 <style scoped>
-.cv-details { position: relative; padding-top: .7rem; }
-.slides { display: grid; }
-.slide { grid-area: 1 / 1; }
+.cv-details { position: relative; min-width: 0; padding-top: .7rem; }
+.slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+.slide { grid-area: 1 / 1; min-width: 0; }
 .slide[aria-hidden="true"] { visibility: hidden; }
 .slide h4 { display: flex; align-items: center; min-height: 2.25rem; margin: 0; padding-right: 6.25rem; font-weight: 550; font-size: .94rem; }
 .cv-details .slide p { margin-top: .25rem; }
+.language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr));
+  max-width: 23rem;
+  gap: .75rem .375rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.language-list li { display: grid; justify-items: center; gap: .3rem; font-size: .75rem; line-height: 1.4; }
+.language-list img { display: block; object-fit: contain; }
 .controls { position: absolute; top: .7rem; right: 0; display: flex; }
 .controls button {
   display: grid;
@@ -98,6 +124,25 @@ onMounted(() => {
 .controls svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
   .slide[aria-hidden="false"] { animation: cv-arrive .38s ease-out; }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .language-note.has-sheen {
+      color: transparent;
+      background-color: #9dadbb;
+      background-image: linear-gradient(105deg,
+        transparent 5%, #91d7e5 30%, #fff 43% 57%, #b3e8ee 70%, transparent 95%);
+      background-size: 52% 100%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: cv-text-sheen 3.4s linear infinite;
+    }
+  }
+}
+@keyframes cv-text-sheen {
+  from { background-position: -110% 0; }
+  70%, to { background-position: 210% 0; }
 }
 @keyframes cv-arrive {
   0% { opacity: 0; transform: translateY(.35rem); }

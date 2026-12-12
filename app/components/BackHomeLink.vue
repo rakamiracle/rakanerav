@@ -1,9 +1,13 @@
+<script setup lang="ts">
+withDefaults(defineProps<{ to?: string }>(), { to: '/' })
+</script>
+
 <template>
-  <NuxtLink class="back-home" to="/" lang="en">
+  <NuxtLink class="back-home" :to="to" lang="en">
     <svg width="8" height="12" viewBox="0 0 10 16" fill="none" aria-hidden="true" focusable="false">
       <path d="M7.5 2.5 2 8l5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    Home
+    <slot>Home</slot>
   </NuxtLink>
 </template>
 

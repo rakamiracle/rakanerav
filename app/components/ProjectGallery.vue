@@ -169,11 +169,24 @@ function moveCategory(event: KeyboardEvent, index: number) {
         </article>
       </div>
     </div>
+    <NuxtLink class="browse-projects" to="/projects" lang="en">
+      View all projects <span aria-hidden="true">→</span>
+    </NuxtLink>
   </div>
 </template>
 
 <style scoped>
 .gallery { container-type: inline-size; }
+.browse-projects {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  color: #b7dad8;
+  font-size: .9rem;
+}
+.browse-projects:hover { text-decoration: underline; text-underline-offset: .2em; }
 .gallery-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .9rem; }
 .gallery-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .gallery .gallery-hint { margin: 0; font-size: .78rem; line-height: 1.5; color: #aeb7bf; }

@@ -2,7 +2,7 @@
 import githubCalendar from '~/data/github-contributions.json'
 import { projects } from '~/data/projects'
 
-const tabs = ['README.md', 'Proyek', 'Eksperimen', 'Catatan', 'CV'] as const
+const tabs = ['README.md', 'Projects', 'CV', 'Experiments', 'Notes'] as const
 type PortfolioTab = typeof tabs[number]
 const activeTab = ref<PortfolioTab>('README.md')
 const metalColor = ref('#aab3bf')
@@ -57,7 +57,7 @@ function onPanelScroll() {
 onMounted(() => {
   function openLinkedGallery() {
     const { path, hash } = router.currentRoute.value
-    if (path === '/' && hash === '#proyek') selectTab('Proyek', false, 'instant')
+    if (path === '/' && hash === '#proyek') selectTab('Projects', false, 'instant')
   }
   openLinkedGallery()
   const stop = router.afterEach(openLinkedGallery)
@@ -106,7 +106,7 @@ function moveTab(event: KeyboardEvent, index: number) {
         <p class="intro-copy" lang="en">I like building things. I’m a fullstack engineer who enjoys exploring ideas through code. Here, I share my projects, experiments, and what I learn along the way.</p>
         <div class="hero-actions">
           <div class="hero-nav-links">
-            <a class="hero-project-link" href="#proyek" @click="selectTab('Proyek')">Lihat proyek</a>
+            <a class="hero-project-link" href="#proyek" @click="selectTab('Projects')">Lihat proyek</a>
             <NuxtLink class="hero-about-link" to="/tentang">Tentang saya</NuxtLink>
           </div>
           <a class="work-at" href="https://globerse.org" target="_blank" rel="noopener noreferrer" aria-label="Work at Globerse (buka di tab baru)">
@@ -118,14 +118,14 @@ function moveTab(event: KeyboardEvent, index: number) {
       </section>
 
       <section class="projects" id="proyek" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <h2 id="projects-title">Direktori proyek</h2>
-          <span class="project-count mono">{{ projectCount }} proyek<template v-if="studyCount"> · {{ studyCount }} studi</template></span>
+        <div class="section-heading" lang="en">
+          <h2 id="projects-title">Project directory</h2>
+          <span class="project-count mono">{{ projectCount }} {{ projectCount === 1 ? 'project' : 'projects' }}<template v-if="studyCount"> · {{ studyCount }} {{ studyCount === 1 ? 'study' : 'studies' }}</template></span>
         </div>
         <div class="workbench">
           <div class="tabbar">
             <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div ref="tabList" class="directory-tabs" role="tablist" aria-label="Direktori proyek">
+            <div ref="tabList" class="directory-tabs" role="tablist" lang="en" aria-labelledby="projects-title">
               <button
                 v-for="(tab, index) in tabs" :id="`directory-tab-${index}`" :key="tab"
                 type="button" role="tab" class="mono"
@@ -161,30 +161,10 @@ function moveTab(event: KeyboardEvent, index: number) {
               </div>
             </section>
             <section id="directory-panel-1" role="tabpanel" aria-labelledby="directory-tab-1"
-              tabindex="0" :inert="activeTab !== 'Proyek'" class="directory-panel gallery-panel">
+              tabindex="0" :inert="activeTab !== 'Projects'" class="directory-panel gallery-panel">
               <ProjectGallery />
             </section>
             <section id="directory-panel-2" role="tabpanel" aria-labelledby="directory-tab-2"
-              tabindex="0" :inert="activeTab !== 'Eksperimen'" class="directory-panel experiment">
-              <div class="badge-sample" :style="{ '--sample-color': metalColor }">
-                <span class="sample-mark"><span class="company-logo"><img src="/images/Globerse-Vertical.png" alt=""></span>Globerse</span>
-              </div>
-              <div>
-                <h3>Badge metalik</h3>
-                <p>Pilih warna dasar untuk melihat bagaimana gradasinya berubah.</p>
-                <label class="color-control">
-                  <input v-model="metalColor" type="color" aria-label="Warna dasar badge">
-                  Warna dasar <span class="mono">{{ metalColor }}</span>
-                </label>
-              </div>
-            </section>
-            <section id="directory-panel-3" role="tabpanel" aria-labelledby="directory-tab-3"
-              tabindex="0" :inert="activeTab !== 'Catatan'" class="directory-panel design-note">
-              <h3>Dari kartu profil ke jendela Mac</h3>
-              <p>Di versi awal, bilah README yang tebal lebih menonjol daripada foto dan nama saya. Saya menipiskan bilah itu dan menyisakan tiga titik warna di sudut supaya jendelanya tetap terasa seperti di Mac.</p>
-              <p>Setiap bagian punya tab sendiri. Di ponsel, deretan tab bisa digeser sambil isi halaman tetap di tempat.</p>
-            </section>
-            <section id="directory-panel-4" role="tabpanel" aria-labelledby="directory-tab-4"
               tabindex="0" :inert="activeTab !== 'CV'" class="directory-panel cv-panel">
               <img class="cv-backdrop" src="/images/image_cv.jpg" width="1170" height="2018"
                 alt="" loading="lazy" decoding="async">
@@ -208,6 +188,26 @@ function moveTab(event: KeyboardEvent, index: number) {
                 </svg>
               </div>
               <CvHighlights :active="activeTab === 'CV'" />
+            </section>
+            <section id="directory-panel-3" role="tabpanel" aria-labelledby="directory-tab-3"
+              tabindex="0" :inert="activeTab !== 'Experiments'" class="directory-panel experiment">
+              <div class="badge-sample" :style="{ '--sample-color': metalColor }">
+                <span class="sample-mark"><span class="company-logo"><img src="/images/Globerse-Vertical.png" alt=""></span>Globerse</span>
+              </div>
+              <div>
+                <h3>Badge metalik</h3>
+                <p>Pilih warna dasar untuk melihat bagaimana gradasinya berubah.</p>
+                <label class="color-control">
+                  <input v-model="metalColor" type="color" aria-label="Warna dasar badge">
+                  Warna dasar <span class="mono">{{ metalColor }}</span>
+                </label>
+              </div>
+            </section>
+            <section id="directory-panel-4" role="tabpanel" aria-labelledby="directory-tab-4"
+              tabindex="0" :inert="activeTab !== 'Notes'" class="directory-panel design-note">
+              <h3>Dari kartu profil ke jendela Mac</h3>
+              <p>Di versi awal, bilah README yang tebal lebih menonjol daripada foto dan nama saya. Saya menipiskan bilah itu dan menyisakan tiga titik warna di sudut supaya jendelanya tetap terasa seperti di Mac.</p>
+              <p>Setiap bagian punya tab sendiri. Di ponsel, deretan tab bisa digeser sambil isi halaman tetap di tempat.</p>
             </section>
           </div>
         </div>

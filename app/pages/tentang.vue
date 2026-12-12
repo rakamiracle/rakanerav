@@ -1,19 +1,29 @@
 <script setup lang="ts">
+import { experience } from '~/data/experience'
+
 const portraitViewer = useTemplateRef<HTMLDialogElement>('portraitViewer')
 const portraitButton = useTemplateRef<HTMLButtonElement>('portraitButton')
 
-const previousRoles = [
-  {
-    company: 'Urwah Solusi Teknologi',
-    role: 'Front-End Developer & UI/UX Designer',
-    description: 'Saya merancang wireframe dan prototipe, lalu bekerja bersama tim backend untuk mewujudkannya dalam antarmuka web yang responsif.',
-  },
-  {
-    company: 'FlashsoftIndonesia',
-    role: 'Programmer',
-    description: 'Saya membangun tampilan aplikasi dan situs web dengan HTML, CSS, dan JavaScript.',
-  },
-]
+const monthFormat = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+const thisMonth = ref('')
+onMounted(() => {
+  // Use Jakarta's calendar month even when the visitor is elsewhere.
+  thisMonth.value = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 7)
+})
+
+function monthLabel(value: string) {
+  return monthFormat.format(new Date(value + '-01T00:00:00Z'))
+}
+
+function tenure(start: string, end: string) {
+  if (!end) return ''
+  const months = (Number(end.slice(0, 4)) - Number(start.slice(0, 4))) * 12
+    + Number(end.slice(5)) - Number(start.slice(5)) + 1
+  if (months < 1) return ''
+  const years = Math.floor(months / 12)
+  const remainder = months % 12
+  return [years && `${years} thn`, remainder && `${remainder} bln`].filter(Boolean).join(' ')
+}
 
 function followPointer(event: PointerEvent) {
   const button = portraitButton.value
@@ -32,7 +42,7 @@ function centerPortrait() {
 
 useSeoMeta({
   title: 'Tentang Raka Sabri — rakanerav',
-  description: 'Kenali Raka Sabri, fullstack engineer di Globerse, dari pengalaman merancang antarmuka hingga proyek web yang ia bangun.',
+  description: 'Kenali Raka Sabri, Full Stack Engineer di Rekanesia dan Technical Team Lead di Globerse, serta proyek web yang ia bangun.',
 })
 </script>
 
@@ -46,7 +56,7 @@ useSeoMeta({
         <h1 id="about-title">Raka Sabri<span>.</span></h1>
       </div>
       <div class="about-intro-copy">
-        <p class="about-lead"><span class="about-role">Saya fullstack engineer di <a href="https://globerse.org">Globerse</a>, berbasis di Jakarta.</span> <span class="about-bio">Saya senang mengikuti sebuah ide dari sketsa di Figma sampai menjadi aplikasi yang bisa dipakai.</span></p>
+        <p class="about-lead"><span class="about-role">Saya full stack engineer di Rekanesia dan memimpin tim teknis <a href="https://globerse.org">Globerse</a> di Jakarta.</span> <span class="about-bio">Saya senang mengikuti sebuah ide dari sketsa di Figma sampai menjadi aplikasi yang bisa dipakai.</span></p>
         <div class="about-links">
           <NuxtLink class="about-projects-link" to="/#proyek">Jelajahi portofolio <span aria-hidden="true">→</span></NuxtLink>
           <a class="about-profile-link" href="https://www.linkedin.com/in/rakasabri">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -80,25 +90,36 @@ useSeoMeta({
         alt="Potret Raka Sabri di depan cermin">
     </dialog>
 
-    <section class="about-chapter" aria-labelledby="experience-title">
+    <section class="experience-panel" aria-labelledby="experience-title">
       <h2 id="experience-title">Pengalaman</h2>
-      <div class="experience-list">
-        <section class="current-job" aria-labelledby="current-experience">
-          <h3 id="current-experience" class="experience-status">Saat ini</h3>
-          <h4>Globerse</h4>
-          <p class="experience-role">Fullstack Engineer</p>
-          <p class="experience-description">Saya mengerjakan antarmuka aplikasi web dan logika di server.</p>
-        </section>
-        <section class="previous-jobs" aria-labelledby="previous-experience">
-          <h3 id="previous-experience" class="experience-status">Sebelumnya</h3>
-          <details v-for="job in previousRoles" :key="job.company">
-            <summary>
-              <span>{{ job.company }}<span class="experience-role">{{ job.role }}</span></span>
-            </summary>
+      <ol class="experience-list" role="list">
+        <li v-for="job in experience" :key="job.company" class="experience-entry">
+          <span class="experience-mark" aria-hidden="true">
+            <img v-if="job.logo" :src="job.logo" alt="" width="48" height="48" loading="lazy">
+            <template v-else>{{ job.initials }}</template>
+          </span>
+          <div class="experience-body">
+            <div class="experience-heading">
+              <h3>{{ job.role }}</h3>
+              <span v-if="job.current" class="experience-status">Saat ini</span>
+            </div>
+            <p class="experience-company">{{ job.company }}<template v-if="job.employment"> · {{ job.employment }}</template></p>
+            <p v-if="job.start" class="experience-meta">
+              <time :datetime="job.start">{{ monthLabel(job.start) }}</time> –
+              <time v-if="job.end" :datetime="job.end">{{ monthLabel(job.end) }}</time><template v-else>sekarang</template>
+              <span v-if="job.end || thisMonth"> · {{ tenure(job.start, job.end || thisMonth) }}</span>
+            </p>
+            <p v-if="job.location" class="experience-meta">{{ job.location }}</p>
             <p class="experience-description">{{ job.description }}</p>
-          </details>
-        </section>
-      </div>
+            <p v-if="job.skills" class="experience-skills">
+              <svg role="img" aria-label="Keahlian" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M3 9 7 4h10l4 5-9 11L3 9Zm0 0h18m-9 11L8.5 9 11 4m1 16 3.5-11L13 4"/>
+              </svg>
+              {{ job.skills }}
+            </p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="about-chapter about-story" aria-labelledby="story-title">
@@ -307,54 +328,54 @@ useSeoMeta({
   padding-top: clamp(1.65rem, 3vw, 2.8rem);
   border-top: 1px solid #2c353d;
 }
-.about-chapter h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 530; letter-spacing: -.045em; }
-.experience-status { margin: 0; color: #b6b8bd; font: italic 400 .94rem/1.4 Georgia, serif; }
-.current-job {
+.about-chapter h2, .experience-panel h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 530; letter-spacing: -.045em; }
+.experience-panel {
+  padding: clamp(1rem, 2.8vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--bg) 97%, var(--text));
+}
+.experience-list { list-style: none; margin: .35rem 0 0; padding: 0; }
+.experience-entry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "company status" "role role" "description description";
-  column-gap: 1rem;
-  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(.75rem, 1.7vw, 1.25rem);
+  padding-block: clamp(1.1rem, 2.3vw, 1.75rem);
 }
-.current-job .experience-status { grid-area: status; }
-.current-job h4 { grid-area: company; margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; font-weight: 520; letter-spacing: -.045em; }
-.current-job .experience-role { grid-area: role; margin: .35rem 0 .8rem; color: #d1d5d9; font-size: .95rem; }
-.current-job .experience-description { grid-area: description; }
+.experience-entry + .experience-entry { border-top: 1px solid var(--line); }
+.experience-entry:last-child { padding-bottom: 0; }
+.experience-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(3rem, 4.5vw, 3.5rem);
+  aspect-ratio: 1;
+  padding: .1875rem;
+  border: 2px solid transparent;
+  border-radius: .62rem;
+  background: linear-gradient(#fafbfd 0 0) padding-box, var(--metal-finish) border-box;
+  font: 500 .83rem/1 var(--mono);
+}
+.experience-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.experience-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem .75rem; flex-wrap: wrap; }
+.experience-heading h3 { margin: 0; color: var(--text); font-size: clamp(1.04rem, 1.5vw, 1.22rem); line-height: 1.3; letter-spacing: -.025em; font-weight: 590; }
+.experience-status { padding: .16rem .5rem; border-radius: .35rem; background: color-mix(in srgb, var(--about-accent) 10%, transparent); color: var(--about-accent); font-size: .72rem; font-weight: 540; white-space: nowrap; }
+.experience-company { margin: .16rem 0 .2rem; color: var(--text); font-size: .94rem; line-height: 1.45; }
+.experience-meta { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .experience-description, .about-story p { margin: 0; max-width: 65ch; color: var(--about-body); line-height: 1.65; }
-.previous-jobs { margin-top: clamp(1.6rem, 3vw, 2.3rem); }
-.previous-jobs .experience-status { display: flex; align-items: center; gap: .8rem; margin-bottom: .25rem; }
-.previous-jobs .experience-status::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.previous-jobs details + details { border-top: 1px solid var(--line); }
-.previous-jobs summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .85rem 0;
-  color: #d4d9e0;
-  font-size: 1.02rem;
-  font-weight: 540;
-  list-style: none;
-  cursor: pointer;
-}
-.previous-jobs summary::-webkit-details-marker { display: none; }
-.previous-jobs summary::after {
-  content: "";
-  flex: none;
-  width: .45rem;
-  height: .45rem;
-  margin-inline-end: .35rem;
-  border: solid var(--muted);
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-}
-.previous-jobs details[open] summary::after { transform: rotate(225deg); }
-.previous-jobs summary:hover { color: var(--text); }
-.previous-jobs summary:focus-visible { outline: 2px solid var(--about-accent); outline-offset: 2px; border-radius: .3rem; }
-.previous-jobs .experience-role { display: block; margin-top: .2rem; color: var(--muted); font-size: .875rem; font-weight: 400; line-height: 1.45; }
-.previous-jobs .experience-description { padding-bottom: 1rem; }
+.experience-description { margin-top: .72rem; }
+.experience-skills { display: flex; align-items: baseline; gap: .45rem; margin: .65rem 0 0; color: var(--text); font-size: .86rem; line-height: 1.5; font-weight: 530; }
+.experience-skills svg { align-self: start; flex: none; margin-top: .12em; color: var(--about-accent); }
 .about-story { margin-top: clamp(1.4rem, 2.5vw, 2.5rem); }
 .about-story p + p { margin-top: .9rem; }
+@media (max-width: 540px) {
+  .experience-entry { column-gap: .5rem; }
+  .experience-heading { column-gap: .45rem; }
+  .experience-body { display: contents; }
+  .experience-mark { grid-row: 1 / span 2; }
+  .experience-heading, .experience-company, .experience-meta { grid-column: 2; }
+  .experience-description, .experience-skills { grid-column: 1 / -1; }
+}
 @media (max-width: 720px) {
   .about-intro {
     grid-template-areas:
