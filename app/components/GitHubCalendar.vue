@@ -1,18 +1,87 @@
 <script setup lang="ts">
-const props = defineProps<{
-  calendar: { startDate: string; endDate: string; levels: string }
-}>()
+type Calendar = { startDate: string; endDate: string; levels: string }
+const props = defineProps<{ calendar: Calendar }>()
+const synced = useState<{ calendar: Calendar; checkedAt: number } | null>('github-calendar-rakamiracle', () => null)
+const calendar = computed(() => synced.value?.calendar ?? props.calendar)
+const refreshInterval = 15 * 60_000
+const source = 'https://github-contributions-api.jogruber.de/v4/rakamiracle?y=last'
+const checkTime = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })
+let timer: number | undefined
+let request: AbortController | undefined
+let lastAttempt = 0
+
+function readCalendar(data: unknown): Calendar {
+  if (!data || typeof data !== 'object' || !('contributions' in data) || !Array.isArray(data.contributions)) {
+    throw new Error('Missing contribution calendar')
+  }
+  const days = data.contributions
+  if (days.length < 365 || days.length > 372) throw new Error('Incomplete contribution calendar')
+  const first = Date.parse(`${days[0]?.date}T00:00:00Z`)
+  const levels = days.map((day, index) => {
+    const date = new Date(first + index * 86_400_000).toISOString().slice(0, 10)
+    if (day?.date !== date || !Number.isInteger(day.level) || day.level < 0 || day.level > 4) {
+      throw new Error('Invalid contribution day')
+    }
+    return day.level
+  }).join('')
+  return { startDate: days[0].date, endDate: days[days.length - 1].date, levels }
+}
+
+function scheduleRefresh() {
+  window.clearTimeout(timer)
+  if (document.hidden || request) return
+  const elapsed = Date.now() - Math.max(lastAttempt, synced.value?.checkedAt ?? 0)
+  if (elapsed >= 0 && elapsed < refreshInterval) {
+    timer = window.setTimeout(scheduleRefresh, refreshInterval - elapsed)
+  } else {
+    void refreshCalendar()
+  }
+}
+
+async function refreshCalendar() {
+  lastAttempt = Date.now()
+  const controller = new AbortController()
+  request = controller
+  const timeout = window.setTimeout(() => controller.abort(), 10_000)
+  try {
+    const response = await fetch(source, { signal: controller.signal, credentials: 'omit' })
+    if (!response.ok) return
+    const updated = readCalendar(await response.json())
+    if (!controller.signal.aborted && updated.endDate >= calendar.value.endDate) {
+      synced.value = { calendar: updated, checkedAt: Date.now() }
+    }
+  } catch {
+    // Keep the last valid calendar while the provider is unreachable.
+  } finally {
+    window.clearTimeout(timeout)
+    if (request === controller) {
+      request = undefined
+      scheduleRefresh()
+    }
+  }
+}
+
+onMounted(() => {
+  scheduleRefresh()
+  document.addEventListener('visibilitychange', scheduleRefresh)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', scheduleRefresh)
+  window.clearTimeout(timer)
+  request?.abort()
+  request = undefined
+})
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
 const fullDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: 'UTC' })
 const activity = ['Tidak ada kontribusi', 'Aktivitas rendah', 'Aktivitas sedang', 'Aktivitas tinggi', 'Aktivitas sangat tinggi']
 
 const chart = computed(() => {
-  const first = new Date(props.calendar.startDate + 'T00:00:00Z')
+  const first = new Date(calendar.value.startDate + 'T00:00:00Z')
   const offset = first.getUTCDay()
   const months: { name: string; column: number }[] = []
   let activeDays = 0
-  const days = Array.from(props.calendar.levels, (level, index) => {
+  const days = Array.from(calendar.value.levels, (level, index) => {
     const date = new Date(first.getTime() + index * 86_400_000)
     const column = Math.floor((offset + index) / 7) + 1
     if (index === 0 || date.getUTCDate() === 1) {
@@ -23,7 +92,7 @@ const chart = computed(() => {
     if (level !== '0') activeDays++
     return { level, title: `${fullDate.format(date)} · ${activity[Number(level)]}` }
   })
-  const last = new Date(props.calendar.endDate + 'T00:00:00Z')
+  const last = new Date(calendar.value.endDate + 'T00:00:00Z')
   const period = `${fullDate.format(first)} – ${fullDate.format(last)}`
   return {
     offset, days, months, period, weeks: Math.ceil((offset + days.length) / 7),
@@ -63,7 +132,11 @@ const chart = computed(() => {
         </div>
       </div>
     </div>
-    <p class="calendar-period">{{ chart.period }}</p>
+    <p class="calendar-period">
+      <span v-if="synced">Terakhir dicek <time :datetime="new Date(synced.checkedAt).toISOString()">{{ checkTime.format(synced.checkedAt) }} WIB</time></span>
+      <span v-else>Salinan tersimpan</span>
+      <span>{{ chart.period }}</span>
+    </p>
   </section>
 </template>
 
@@ -155,5 +228,6 @@ const chart = computed(() => {
   grid-template-rows: repeat(7, var(--pitch));
 }
 .cells i { margin: 0 2px 2px 0; }
-.calendar-period { margin: .6rem 0 0; color: #9ca9af; font-size: .64rem; text-align: end; }
+.calendar-period { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; margin: .6rem 0 0; color: #9ca9af; font-size: .64rem; }
+.calendar-period > :last-child { margin-inline-start: auto; }
 </style>
