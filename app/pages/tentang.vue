@@ -59,7 +59,7 @@ useSeoMeta({
         <p class="about-lead"><span class="about-role">Saya full stack engineer di Rekanesia dan memimpin tim teknis <a href="https://globerse.org">Globerse</a> di Jakarta.</span> <span class="about-bio">Saya senang mengikuti sebuah ide dari sketsa di Figma sampai menjadi aplikasi yang bisa dipakai.</span></p>
         <div class="about-links">
           <NuxtLink class="about-projects-link" to="/#proyek">Jelajahi portofolio <span aria-hidden="true">→</span></NuxtLink>
-          <a class="about-profile-link" href="https://www.linkedin.com/in/rakasabri">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="about-profile-link" href="https://www.linkedin.com/in/rakasabri">LinkedIn <ExternalArrow /></a>
         </div>
       </div>
 

@@ -26,7 +26,7 @@ const screenshots = {
         <p class="overview">{{ featured.overview }}</p>
         <a class="visit-link" :href="featured.url" target="_blank" rel="noopener noreferrer"
           :aria-label="`Visit ${featured.catalogueTitle} (opens in a new tab)`">
-          Visit {{ featured.catalogueTitle }} <span aria-hidden="true">↗</span>
+          Visit {{ featured.catalogueTitle }} <ExternalArrow />
         </a>
       </div>
       <div class="spotlight-preview">
@@ -45,7 +45,7 @@ const screenshots = {
         <h3>
           <a v-if="project.url" :href="project.url" target="_blank" rel="noopener noreferrer"
             :aria-label="`Visit ${project.catalogueTitle} (opens in a new tab)`">
-            {{ project.catalogueTitle }} <span aria-hidden="true">↗</span>
+            {{ project.catalogueTitle }} <ExternalArrow />
           </a>
           <template v-else>{{ project.catalogueTitle }}</template>
         </h3>

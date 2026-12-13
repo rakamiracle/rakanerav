@@ -178,13 +178,14 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </nav>
-          <HeaderSocials v-if="route.name !== 'blog'" />
+          <HeaderSocials :class="{ 'blog-sidebar-brands': route.name === 'blog' }" />
         </div>
       </div>
     </header>
     <main id="utama" class="frame">
       <NuxtPage />
       <footer v-if="route.name !== 'blog'">
+        <HeaderSocials class="mobile-footer-socials" />
         <span>© 2026 Rakaaa</span>
         <span class="mono">rakanerav.my.id</span>
       </footer>
@@ -223,7 +224,7 @@ onBeforeUnmount(() => {
               <li v-for="link in turn.answer.links" :key="link.href">
                 <NuxtLink :to="link.href" :external="opensNewTab(link.href)" :target="opensNewTab(link.href) ? '_blank' : undefined"
                   @click="followChatResult($event, link.href)">
-                  {{ link.label }} <span aria-hidden="true">{{ opensNewTab(link.href) ? '↗' : '→' }}</span>
+                  {{ link.label }} <ExternalArrow v-if="opensNewTab(link.href)" /><span v-else aria-hidden="true">→</span>
                   <span v-if="opensNewTab(link.href)" class="chat-speaker"> (buka di tab baru)</span>
                 </NuxtLink>
               </li>

@@ -10,11 +10,20 @@ const nightScene = useState('hero-night-scene', () => false)
 const projectCount = projects.filter(project => project.group === 'web').length
 const studyCount = projects.filter(project => project.group === 'study').length
 const tabList = useTemplateRef<HTMLDivElement>('tabList')
+const tabCanScrollLeft = ref(false)
+const tabCanScrollRight = ref(false)
 const panels = useTemplateRef<HTMLDivElement>('panels')
 const cvViewer = useTemplateRef<HTMLDialogElement>('cvViewer')
 const cvTrigger = useTemplateRef<HTMLButtonElement>('cvTrigger')
 const router = useRouter()
 let scrollTimer: ReturnType<typeof setTimeout> | undefined
+
+function updateTabEdges() {
+  const list = tabList.value
+  if (!list) return
+  tabCanScrollLeft.value = list.scrollLeft > 1
+  tabCanScrollRight.value = list.scrollLeft + list.clientWidth < list.scrollWidth - 1
+}
 
 function revealTab(index: number, focus = false) {
   const list = tabList.value
@@ -55,6 +64,9 @@ function onPanelScroll() {
 }
 
 onMounted(() => {
+  updateTabEdges()
+  document.fonts?.ready.then(updateTabEdges)
+  window.addEventListener('resize', updateTabEdges)
   function openLinkedGallery() {
     const { path, hash } = router.currentRoute.value
     if (path === '/' && hash === '#proyek') selectTab('Projects', false, 'instant')
@@ -64,7 +76,10 @@ onMounted(() => {
   onBeforeUnmount(stop)
 })
 
-onBeforeUnmount(() => clearTimeout(scrollTimer))
+onBeforeUnmount(() => {
+  clearTimeout(scrollTimer)
+  window.removeEventListener('resize', updateTabEdges)
+})
 
 function moveTab(event: KeyboardEvent, index: number) {
   const last = tabs.length - 1
@@ -125,7 +140,8 @@ function moveTab(event: KeyboardEvent, index: number) {
         <div class="workbench">
           <div class="tabbar">
             <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div ref="tabList" class="directory-tabs" role="tablist" lang="en" aria-labelledby="projects-title">
+            <div ref="tabList" class="directory-tabs" :class="{ 'fade-left': tabCanScrollLeft, 'fade-right': tabCanScrollRight }"
+              role="tablist" lang="en" aria-labelledby="projects-title" @scroll.passive="updateTabEdges">
               <button
                 v-for="(tab, index) in tabs" :id="`directory-tab-${index}`" :key="tab"
                 type="button" role="tab" class="mono"
@@ -180,7 +196,7 @@ function moveTab(event: KeyboardEvent, index: number) {
                   <span><span>Buka <span class="wide-only">pratinjau </span>CV</span></span>
                 </button>
                 <a class="cv-preview-external" href="/cv-raka-sabri.pdf" target="_blank" rel="noopener"
-                  aria-label="Buka PDF CV Raka Sabri di tab baru" title="Buka PDF di tab baru">↗</a>
+                  aria-label="Buka PDF CV Raka Sabri di tab baru" title="Buka PDF di tab baru"><ExternalArrow /></a>
                 <svg class="cv-rim" aria-hidden="true" focusable="false">
                   <rect x="1" y="1" pathLength="100" stroke="#99a6b4" stroke-width="1.5" stroke-dasharray="9 91" />
                   <rect x="1" y="1" pathLength="100" stroke="#d9e4ee" stroke-width="2" stroke-dasharray="3 97" />

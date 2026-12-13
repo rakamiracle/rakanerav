@@ -161,7 +161,7 @@ function moveCategory(event: KeyboardEvent, index: number) {
           <div class="card-caption">
             <h3>
               <a v-if="project.url" class="card-action" :href="project.url" target="_blank" rel="noopener noreferrer"
-                :aria-label="`Kunjungi ${project.title} (tab baru)`">{{ project.title }}&nbsp;<span aria-hidden="true">↗</span></a>
+                :aria-label="`Kunjungi ${project.title} (tab baru)`">{{ project.title }}&nbsp;<ExternalArrow /></a>
               <template v-else>{{ project.title }}</template>
             </h3>
             <p>{{ project.detail }}</p>
