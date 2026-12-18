@@ -471,18 +471,6 @@ h1 { margin: 0; padding: .06em var(--inset) .12em; font-size: clamp(3.2rem, 7.6v
   color: #abb4c0;
 }
 .profile-details li { display: inline-flex; align-items: center; gap: .45rem; }
-.experiment {
-  display: grid;
-  grid-template-columns: minmax(10rem, 19rem) minmax(0, 32rem);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
-}
-.badge-sample {
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  border: 1px solid #ffffff1c;
-  border-radius: .65rem;
-}
 .cv-panel {
   --muted: #d3dce3;
   --panel-copy: #e0e4e8;
@@ -607,27 +595,6 @@ html:has(.cv-viewer[open]) { overflow: hidden; }
 }
 .project-link { display: inline-block; margin-top: .85rem; color: #9ad5df; }
 .project-link:hover { text-decoration: underline; }
-.badge-sample {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(#323b46 1px, transparent 1px) #0b1016;
-  background-size: 12px 12px;
-}
-.sample-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .55rem .85rem;
-  border-radius: .45rem;
-  color: #101722;
-  font-weight: 700;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--sample-color), white 85%),
-    color-mix(in srgb, var(--sample-color), white 50%) 52%, color-mix(in srgb, var(--sample-color), white 74%));
-  box-shadow: inset 0 1px #ffffffbf, 0 4px 12px #0006;
-}
-.color-control { display: inline-flex; align-items: center; gap: .55rem; margin-top: .85rem; font-size: .85rem; cursor: pointer; }
-.color-control input { width: 2.2rem; height: 2rem; padding: .15rem; cursor: pointer; }
-.color-control .mono { color: var(--muted); }
 footer {
   display: flex;
   align-items: center;
@@ -841,7 +808,6 @@ footer > .mobile-footer-socials { display: none; }
   }
   .hero-meta { max-width: calc(100% - var(--inset) - 3rem); }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 0; }
-  .experiment { grid-template-columns: minmax(0, 1fr); }
   .cv-panel {
     --cv-shade: linear-gradient(155deg, #080d13cc, #080d139c 45%, #080d13e8);
     grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 26vw, 8rem);
@@ -855,7 +821,6 @@ footer > .mobile-footer-socials { display: none; }
     justify-self: end;
   }
   .cv-preview-open > span { justify-content: center; padding-inline: .15rem 44px; font-size: .75rem; }
-  .badge-sample { max-width: 22rem; }
   .wide-only { display: none; }
   h1 { font-size: clamp(2.45rem, 8.8vw, 3.9rem); line-height: 1.06; }
   nav a { font-size: .875rem; }

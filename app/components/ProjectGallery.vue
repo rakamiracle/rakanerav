@@ -147,11 +147,8 @@ function moveCategory(event: KeyboardEvent, index: number) {
             @pointerdown="startDrag($event, project.id)" @click="toggleFront($event, project.id)"
             @keydown.left.prevent="stepCard(index, -1)" @keydown.right.prevent="stepCard(index, 1)" />
           <div class="card-cover" aria-hidden="true">
-            <img v-if="project.id === 'portfolio'" class="site-shot" src="/images/rakanerav-preview.webp"
-              alt="" width="720" height="330" loading="lazy" decoding="async">
-            <template v-else-if="project.id === 'globerse'">
-              <img class="globerse-preview" src="/images/globerse-preview.webp"
-                alt="" width="990" height="450" loading="lazy" decoding="async">
+            <template v-if="project.id === 'globerse'">
+              <GloberseLivePreview class="globerse-preview" />
               <span class="globerse-emblem">
                 <span class="company-logo"><img src="/images/Globerse-Vertical.png" alt=""></span>
               </span>
@@ -284,16 +281,7 @@ function moveCategory(event: KeyboardEvent, index: number) {
 .card-action > span { display: inline-block; margin-left: .15em; font-size: .72em; vertical-align: .1em; color: #d5e8e7; }
 .card-action:focus-visible { outline: 2px solid #cbe9e3; outline-offset: 2px; }
 @media (hover: hover) { .card-action:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; } }
-.card-portfolio, .card-chatbot-hadist, .card-globerse { flex-basis: min(88%, clamp(16rem, 30.5cqi, 26rem)); }
-.card-portfolio { --shade: #102120; }
-.card-portfolio .card-cover { background: linear-gradient(135deg, #aec7b7, #60867e 72%, #4c6a67); }
-.site-shot {
-  position: absolute; top: 13%; right: -3%; width: 67%; height: auto; border-radius: .4rem;
-  transform: rotate(-4deg); box-shadow: 0 10px 28px #0e26294d;
-}
-.card-portfolio::before { background: linear-gradient(25deg, #142826 2%, #203734f2 26%, #2037344d 58%, transparent 76%); }
-.card-kiosana { --shade: #391b1b; }
-.card-education { --shade: #242239; }
+.card-chatbot-hadist, .card-globerse { flex-basis: min(88%, clamp(16rem, 30.5cqi, 26rem)); }
 .card-chatbot-hadist { --shade: #112c2e; }
 .card-globerse {
   flex-direction: column;
@@ -309,7 +297,6 @@ function moveCategory(event: KeyboardEvent, index: number) {
   flex: 1 0 auto;
   margin: .5rem .5rem 0;
   border-radius: .4rem .4rem 0 0;
-  /* The navbar occupies the first 6% of the screenshot width. */
   padding-block: calc(6% + .3rem) .45rem;
   min-height: calc(var(--emblem-size) + 2.5rem);
   aspect-ratio: 2.2;
@@ -319,10 +306,15 @@ function moveCategory(event: KeyboardEvent, index: number) {
   top: 0;
   left: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   opacity: .44;
   filter: saturate(.65);
   mask-image: linear-gradient(to bottom, #000 32%, #000c 62%, transparent);
+}
+.globerse-preview :deep(iframe) {
+  width: 270.27%;
+  height: 270.27%;
+  transform: scale(.37);
 }
 .globerse-emblem {
   position: relative;
@@ -344,7 +336,6 @@ function moveCategory(event: KeyboardEvent, index: number) {
   .gallery-tabs { gap: 0; }
   .gallery-tabs button { padding-inline: .65rem; min-height: 2.75rem; }
   .project-card:last-child { flex-basis: 100%; }
-  .card-portfolio::before { background: linear-gradient(to top, #142826 6%, #203734dc 34%, transparent 75%); }
 }
 @container (max-width: 16rem) {
   .gallery-tabs button { padding-inline: .45rem; font-size: .8rem; }

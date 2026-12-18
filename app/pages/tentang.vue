@@ -125,7 +125,6 @@ useSeoMeta({
     <section class="about-chapter about-story" aria-labelledby="story-title">
       <h2 id="story-title">Di balik portofolio</h2>
       <div>
-        <p>Di Kiosana Web, saya merancang antarmuka sekaligus menulis kode untuk tampilannya. Untuk sebuah situs edukasi, saya memakai Laravel dan Tailwind CSS.</p>
         <p>Portofolio ini saya bangun dengan Nuxt dan Vue. Di sini saya bisa mencoba hal-hal kecil yang membuat saya penasaran. Apa yang membuat sebuah badge terlihat seperti logam? Bagaimana rasanya berpindah tab dengan satu geseran jari? Hasil percobaan itu bisa kamu coba sendiri di beranda.</p>
       </div>
     </section>

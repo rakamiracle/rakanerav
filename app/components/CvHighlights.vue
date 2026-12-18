@@ -3,7 +3,6 @@ const props = defineProps<{ active: boolean }>()
 
 const highlights = [
   { title: 'Pengalaman', text: 'Sebelum bergabung dengan Globerse, saya merancang antarmuka di Urwah Solusi Teknologi dan menjadi programmer di FlashsoftIndonesia.' },
-  { title: 'Proyek', text: 'Di Kiosana Web, saya merancang antarmuka dan menulis kode frontend. Untuk situs edukasi, saya memakai Laravel dan Tailwind CSS.' },
   { title: 'Keahlian', text: 'Saya merancang antarmuka di Figma dan membangun aplikasi web dengan Vue.js dan Laravel.' },
 ]
 

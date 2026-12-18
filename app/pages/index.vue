@@ -5,7 +5,6 @@ import { projects } from '~/data/projects'
 const tabs = ['README.md', 'Projects', 'CV', 'Experiments', 'Notes'] as const
 type PortfolioTab = typeof tabs[number]
 const activeTab = ref<PortfolioTab>('README.md')
-const metalColor = ref('#aab3bf')
 const nightScene = useState('hero-night-scene', () => false)
 const projectCount = projects.filter(project => project.group === 'web').length
 const studyCount = projects.filter(project => project.group === 'study').length
@@ -207,17 +206,7 @@ function moveTab(event: KeyboardEvent, index: number) {
             </section>
             <section id="directory-panel-3" role="tabpanel" aria-labelledby="directory-tab-3"
               tabindex="0" :inert="activeTab !== 'Experiments'" class="directory-panel experiment">
-              <div class="badge-sample" :style="{ '--sample-color': metalColor }">
-                <span class="sample-mark"><span class="company-logo"><img src="/images/Globerse-Vertical.png" alt=""></span>Globerse</span>
-              </div>
-              <div>
-                <h3>Badge metalik</h3>
-                <p>Pilih warna dasar untuk melihat bagaimana gradasinya berubah.</p>
-                <label class="color-control">
-                  <input v-model="metalColor" type="color" aria-label="Warna dasar badge">
-                  Warna dasar <span class="mono">{{ metalColor }}</span>
-                </label>
-              </div>
+              <BrainstormFlow :active="activeTab === 'Experiments'" />
             </section>
             <section id="directory-panel-4" role="tabpanel" aria-labelledby="directory-tab-4"
               tabindex="0" :inert="activeTab !== 'Notes'" class="directory-panel design-note">

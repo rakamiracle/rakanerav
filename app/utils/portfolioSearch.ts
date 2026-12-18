@@ -43,7 +43,7 @@ const sections: Entry[] = [
   },
   {
     topic: 'keahlian', keywords: 'keahlian keterampilan teknologi tools framework kemampuan pemrograman kuasai dikuasai figma',
-    text: 'Raka merancang antarmuka di Figma. Ia memakai Nuxt dan Vue untuk portofolio ini, serta Laravel dan Tailwind CSS untuk situs edukasi. Di Rekanesia, ia juga bekerja dengan TypeScript dan Go.',
+    text: 'Raka merancang antarmuka di Figma dan membangun aplikasi web dengan Vue.js dan Laravel. Di Rekanesia, ia juga bekerja dengan TypeScript dan Go.',
     links: [catalogue, jobs],
   },
   {
@@ -159,5 +159,5 @@ export function searchPortfolio(question: string, previous?: SearchAnswer): Sear
   if (/^(halo|hai|hi|hello|tes|permisi)[!.\s]*$/i.test(question.trim())) {
     return { text: 'Halo! Mau cari proyek, pengalaman kerja, atau kontak Raka?', links: [] }
   }
-  return { text: 'Aku belum menemukan hasil yang cocok di portofolio. Coba nama proyek seperti Kiosana, keahlian seperti Laravel, atau kata “kontak”.', links: [] }
+  return { text: 'Aku belum menemukan hasil yang cocok di portofolio. Coba nama proyek seperti Globerse, keahlian seperti Laravel, atau kata “kontak”.', links: [] }
 }

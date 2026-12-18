@@ -1,7 +1,7 @@
 export type ProjectGroup = 'web' | 'study'
 
 export interface GalleryProject {
-  id: 'portfolio' | 'kiosana' | 'education' | 'chatbot-hadist' | 'globerse'
+  id: 'chatbot-hadist' | 'globerse'
   group: ProjectGroup
   title: string
   catalogueTitle: string
@@ -11,31 +11,6 @@ export interface GalleryProject {
 }
 
 export const projects: GalleryProject[] = [
-  {
-    id: 'portfolio',
-    group: 'web',
-    title: 'Portofolio Raka',
-    catalogueTitle: 'Raka’s portfolio',
-    detail: 'Rumah untuk proyek dan catatan saya, dibuat dengan Nuxt dan Vue.',
-    overview: 'I built this site with Nuxt and Vue to share my projects, experiments, and notes.',
-    url: 'https://rakanerav.my.id',
-  },
-  {
-    id: 'kiosana',
-    group: 'web',
-    title: 'Kiosana Web',
-    catalogueTitle: 'Kiosana Web',
-    detail: 'Desain UI dan kode frontend.',
-    overview: 'I designed Kiosana’s web interface and wrote the front-end code.',
-  },
-  {
-    id: 'education',
-    group: 'web',
-    title: 'Situs edukasi',
-    catalogueTitle: 'Education website',
-    detail: 'Laravel dan Tailwind CSS.',
-    overview: 'I built the site in PHP with Laravel and styled its pages with Tailwind CSS.',
-  },
   {
     id: 'chatbot-hadist',
     group: 'web',
